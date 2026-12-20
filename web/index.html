@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff9ef">
+<link rel="icon" href="data:,">
+<title>Can you tell? · 90% of this photo is gone</title>
+<style>
+@font-face{font-family:tk;font-weight:700;src:url(./fonts/TikTokSans-ExtraBold.ttf);font-display:swap}
+*{box-sizing:border-box}body{background:#fff9ef;color:#312018;margin:0;font:16px/1.45 system-ui,sans-serif}
+main{max-width:648px;padding:20px 20px 42px;margin:auto}
+header,.row,nav,.tabs{display:flex;align-items:center;justify-content:space-between;gap:6px}
+header,small,output,.tick{font:600 12px/1.3 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
+header{color:#ac3817;border-bottom:1px solid #d5c4ae;padding-bottom:12px}header span{display:flex;gap:9px;align-items:center}
+i{width:19px;height:19px;background:repeating-conic-gradient(#ae3615 0 25%,transparent 25% 50%) 0/9.5px 9.5px}
+h1,h2,b,button{font-family:tk,system-ui,sans-serif;font-weight:700}
+h1{font-size:clamp(34px,9.6vw,56px);line-height:1.05;letter-spacing:-.045em;margin:18px 0 8px}
+h2{letter-spacing:-.025em;margin:0;font-size:24px}
+p{margin:8px 0 15px}button{cursor:pointer;touch-action:manipulation;color:inherit;border:0;background:transparent;padding:0;min-height:44px;font-size:15px}
+nav{justify-content:flex-start;gap:22px}nav button{color:#765f50;border-bottom:3px solid transparent}nav button[aria-pressed=true]{color:#ac3817;border-color:currentColor}
+figure{position:relative;aspect-ratio:12/5;background:#241c16;margin:0;overflow:hidden}
+img{height:100%;width:100%;display:block;object-fit:contain}
+#compare{width:100%;margin-top:7px;border:1px solid #bda991;border-radius:9px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#compare[aria-pressed=true]{background:#312018;color:white}
+.row{margin-top:16px}.row div:last-child{text-align:right}
+small{display:block;color:#665142}
+b{font-size:clamp(34px,10vw,46px);font-variant-numeric:tabular-nums;line-height:1.15;letter-spacing:-.035em;color:#ac3817}
+#score{color:#006960}
+input{display:block;width:100%;height:40px;margin:0;accent-color:#ac3817;cursor:pointer;touch-action:pan-y}
+#ticks{display:flex;justify-content:space-between;margin-top:-6px}
+.tick{min-height:32px;letter-spacing:0;color:#795e4d;flex:1}
+.tick[aria-pressed=true]{color:#a73311;text-decoration:underline;text-underline-offset:5px}
+.tabs{margin:12px 0;background:#efdec9;border-radius:12px;padding:4px;display:grid;grid-template-columns:1fr 1fr}
+.tabs button{border-radius:9px;font-size:14px}
+.tabs button[aria-pressed=true]{background:#312018;color:#fff9ef}
+#explain{font-size:15px}
+[hidden]{display:none}
+footer{margin-top:22px;color:#665142;font-size:13px}a{color:#006960}
+:focus-visible{outline:3px solid #007768;outline-offset:2px}
+@media(min-width:880px){main{max-width:1080px;padding-top:34px}.layout{display:grid;grid-template-columns: minmax(0,600px) 1fr;gap:40px;align-items:center}.row{margin:0}h1{margin-top:32px}}
+</style>
+<main>
+<header><span><i></i>jpeg-90-percent</span>Image experiment</header>
+<h1>Can you tell?</h1>
+<div class="layout">
+<div>
+<nav aria-label="Photograph">
+<button data-photo="coffee">Coffee</button><button data-photo="chelsea">Cat</button><button data-photo="rocket">Rocket</button>
+</nav>
+<figure><img id="image" alt="A heart in latte foam beside a recipe" draggable="false"></figure>
+<button id="compare" aria-pressed="false">Hold to see original</button>
+</div>
+<div>
+<div class="row" aria-live="polite">
+<div><small>Masked or reduced</small><b id="pct"></b></div>
+<div><small>Similarity · SSIM</small><b id="score"></b></div>
+</div>
+<input id="slider" type="range" aria-label="Share masked" min="0" step="1">
+<div id="ticks"></div>
+<div class="tabs" aria-label="Reconstruction method">
+<button data-mode="dct">DCT coefficients</button><button data-mode="nearest">Nearest fill</button>
+<button data-mode="pixels">Blacked out</button><button data-mode="bicubic"></button>
+</div>
+<small id="fixed" hidden>Bicubic has one stop. Moving the slider returns to nearest fill.</small>
+<p id="explain"></p>
+</div></div>
+<footer>Scores use the brightness of the original and reconstructed images at native resolution. Higher SSIM means closer structure. Scores are rounded. Your screen can change what you notice.
+<p><a href="https://commons.wikimedia.org/wiki/File:Coffee_and_recipe_on_a_table_(Unsplash).jpg">Coffee and recipe</a> by Brigitte Tohm (CC0), cropped and downsampled once before testing. From <a href="https://scikit-image.org/docs/0.25.x/api/skimage.data.html">scikit-image</a>, Chelsea by Stefan van der Walt (CC0) and rocket by SpaceX (public domain per scikit-image).</p>
+<p>Code and data: <a href="https://github.com/siddhantdubey/jpeg-90-percent">github.com/siddhantdubey/jpeg-90-percent</a>. Headings in TikTok Sans (SIL OFL 1.1).</p></footer>
+</main>
+<script type="module" src="./main.js"></script>
+</html>
